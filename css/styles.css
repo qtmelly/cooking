@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Young+Serif&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;700&display=swap");
 
 * {
   margin: 0;
@@ -77,12 +77,21 @@ hr {
   color: var(--couleur-mot);
 }
 
-.page-resultats {
-  padding: 10px;
-  margin: 40px auto;
-  box-sizing: border-box;
-  background-color: var(--couleur-fond);
-  overflow: visible;
+:root {
+  --couleur-vegetarien: #b5ffae;
+  --couleur-italien: #f0ffae;
+  --couleur-textmarron: #854632;
+  --couleur-fondlien: #fff7fb;
+  --couleur-help: #7a284e;
+  --couleur-ligne: #e3ddd7;
+  --couleur-ingredients: #5f564d;
+  --couleur-lien: #64b8f4;
+  --couleur-youtube: #5f564d;
+}
+
+body.page-resultats {
+  align-items: flex-start;
+  overflow: auto;
 }
 
 .pates {
@@ -94,14 +103,203 @@ hr {
 
 .card2 {
   border-radius: 15px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   background-color: white;
-  padding: 24px;
-  max-width: 500px;
-  margin: 40px auto;
+  padding: 40px;
+  width: 700px;
+  margin: 70px auto;
 }
 
+.image {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
 
-.image{
-  
+.title {
+  padding: 30px 0;
+  font-size: 40px;
+  width: 90%;
+  height: 20px;
+}
+
+.vert,
+.jaune {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-right: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 35px;
+  font-family: "outfit", sans-serif;
+}
+
+.vert {
+  background-color: var(--couleur-vegetarien);
+}
+
+.jaune {
+  background-color: var(--couleur-italien);
+}
+
+.nutrition {
+  padding: 16px 0;
+  font-weight: 560;
+  font-size: 30px;
+  color: var(--couleur-textmarron);
+}
+
+#ingredientsList {
+  list-style: none;
+  padding: 0 0 0 20px;
+  margin: 0;
+}
+
+#ingredientsList li {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--couleur-ligne);
+}
+
+#ingredientsList li span:first-child {
+  min-width: 260px;
+  font-weight: 400;
+  color: var(--couleur-ingredients);
+  font-family: "outfit", sans-serif;
+  text-transform: capitalize;
+}
+
+#ingredientsList li span:last-child {
+  font-weight: 700;
+  color: var(--couleur-textmarron);
+  font-family: "outfit", sans-serif;
+  margin-right: 30%;
+}
+
+#instructions {
+  flex: 1;
+  max-width: 300px;
+}
+
+.regles {
+  padding: 25px 0;
+  color: var(--couleur-textmarron);
+  font-weight: 400;
+}
+
+.ol-instruction {
+  display: flex;
+  flex-direction: column;
+  margin-right: 10%;
+  line-height: 1.6;
+  list-style: none;
+  gap: 15px;
+}
+
+.ol-instruction li {
+  font-family: "Outfit", sans-serif;
+  font-weight: 400;
+  counter-increment: instruction-counter;
+  color: var(--couleur-ingredients);
+}
+
+.ol-instruction li::before {
+  content: counter(instruction-counter) ".";
+  font-size: 20px;
+  font-weight: 600;
+  font-family: "outfit", sans-serif;
+  color: var(--couleur-textmarron);
+}
+
+.instructions-help {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.help-section {
+  box-sizing: border-box;
+  border-radius: 12px;
+  width: 330px;
+  margin: 30px auto;
+  background-color: var(--couleur-fondlien);
+}
+
+.help {
+  font-weight: 600;
+  font-family: "outfit", sans-serif;
+  color: var(--couleur-help);
+  padding: 0 20px;
+  margin-top: 40px;
+}
+
+.youtube-list {
+  margin-top: 24px;
+  line-height: 1.6;
+  padding-left: 60px;
+  text-indent: -60px;
+}
+
+.youtube-label {
+  margin-left: 60px;
+  font-family: "outfit", sans-serif;
+  color: var(--couleur-youtube);
+}
+
+.youtube-list a {
+  font-family: "outfit", sans-serif;
+  color: var(--couleur-lien);
+  text-decoration: none;
+  margin-left: 80%;
+}
+
+.point {
+  position: relative;
+  top: 26px;
+  font-family: Arial, sans-serif;
+  color: var(--couleur-help);
+  margin: -7rem;
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 26px;
+  }
+
+  .card {
+    max-width: 90%;
+    padding: 30px 20px;
+  }
+
+  button,
+  input,
+  h1,
+  hr {
+    width: 100%;
+  }
+
+  .card2 {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .instructions-help {
+    flex-direction: column;
+  }
+
+  #instructions {
+    max-width: 100%;
+  }
+
+  .help-section {
+    width: 100%;
+  }
+
+  #ingredientsList li span:first-child {
+    min-width: 50%;
+  }
 }

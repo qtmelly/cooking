@@ -102,7 +102,10 @@ async function change_element() {
     li.textContent = etape.trim();
     olInstructions.appendChild(li);
   });
-  youtubeLink.href = meal.strYoutube;
+youtubeLink.href = meal.strYoutube;
+const sansHttps = meal.strYoutube.replace(/^https:\/\//, "");
+const [avantPoint, apresPoint] = sansHttps.split("?");
+youtubeLink.innerHTML = `https://<br>${avantPoint}?<br>${apresPoint}`;
 }
 
 // À appeler au chargement de la page résultats
