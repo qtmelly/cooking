@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;700&display=swap");
 
+/* Empêche la police "young serif" par défaut s'ppliquer partout. */
 * {
   margin: 0;
   padding: 0;
@@ -124,6 +125,7 @@ body.page-resultats {
   height: 20px;
 }
 
+/*vert = catégorie (Vegetarian)  jaune = zone (Italian) */
 .vert,
 .jaune {
   display: inline-block;
@@ -156,6 +158,8 @@ body.page-resultats {
   margin: 0;
 }
 
+/* Liste ingredients : une ligne séparatrice entre chaque 
+ingrédient, nom à gauche / quantité à droite. */
 #ingredientsList li {
   display: flex;
   justify-content: flex-start;
@@ -206,6 +210,7 @@ body.page-resultats {
   color: var(--couleur-ingredients);
 }
 
+/* Numérations des étapes, à la place des numéros par défaut du navigateur.*/
 .ol-instruction li::before {
   content: counter(instruction-counter) ".";
   font-size: 20px;
@@ -265,6 +270,8 @@ body.page-resultats {
   margin: -7rem;
 }
 
+/*Version mobile : en dessous de 768px de large, on mets des colonnes
+Instruction / Help, au lieu de les mettre côte à côte.*/
 @media (max-width: 768px) {
   .title {
     font-size: 26px;
